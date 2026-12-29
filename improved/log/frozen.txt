@@ -1,0 +1,85 @@
+FROZEN NOTE, study 1121, BUILD (route 3: code of ours from the paper, tested on made-up files)
+Clock when written (from `date`): Mon Dec 28 16:19:01 PST 2026
+
+Edition built from
+- "What are the labor and product market effects of automation? New evidence from France", Aghion, Antonin, Bunel, Jaravel,
+  OFCE working paper 01/2020 (January 2020), https://www.ofce.sciences-po.fr/pdf/dtravail/OFCEWP2020-01.pdf,
+  sha256 43cea80074ac7a54e8a1b29671a4e1664c96a348df9af749d1a18e0016268a5d. This is the edition the census scored and whose
+  Table 7 column (2) is the main output.
+- Not built from: the later re-titled edition "Modern Manufacturing Capital, Labor Demand, and Product Market Dynamics:
+  Evidence from France", dated October 2026, from the second author's... (correction: from Simon Bunel's public GitHub
+  repository SimonBunel/Papers, file AABJ.pdf), sha256 cb46e956...ee08b. Its industry-level design is different (a shift-share
+  IV over 5-digit industries, data 1995 to 2017, other numbers), so its choices are not taken over. It is named only where it
+  says something the 2020 text leaves open, and then as context, not as the default.
+
+Main number and place
+- Table 7, column (2), printed page 40 (PDF page 45): elasticity of industry employment to the five-year change in the balance
+  sheet value of industrial equipment and machines, 0.275 (s.e. 0.082), N = 972, with 2-digit industry by year fixed effects
+  and the five-year change in other types of capital as control. Text: Section 5.A, printed page 19. Figure 8 panel B prints
+  "Elasticity = .28 [.12,.44]".
+- What I had seen of the result before writing this: only the printed numbers above (and column (1), 0.406 s.e. 0.065). No run
+  of ours exists. The authors' data are private (French administrative files in a secure data centre), so our code can never
+  be run on them here: there is no match test against 0.275 possible in this build.
+
+Match rule
+- For the real data (by whoever has access): a match is within 4 percent of 0.275 with the same sign, rounding to 0.28 (the
+  abstract's digits), with the standard error reported beside it (target 0.082), and N = 972 as the first gate.
+- In this build: the code is checked on made-up files only. The test is exact: the estimate from the firm and plant files
+  must equal (to 1e-8) an independent regression run on the industry-level table the generator used to make those files.
+
+Inputs (as the paper describes them; none obtained, none public)
+- Firm balance sheets (paper p. 6: "balance sheet value of 'industrial equipment and machines' in euros", and the three other
+  categories "land", "building", "others"; universe of French firms; DADS and INSEE databases, 1994 to 2015). In France these
+  are the FICUS / FARE files built from tax returns, held in the secure data centre CASD (access by approval; not stated in
+  the paper). Columns of our made-up file: siren, year, naf (detailed industry code), k_machines, k_land, k_buildings,
+  k_other (euros), sales.
+- Employer-employee data aggregated to plants (paper p. 5 to 6: DADS; plant workforce and hours). Columns: siret, siren,
+  year, employment, hours.
+
+Choices the paper leaves open (each a switch in code/settings.json; default first, then why)
+1. industry cell = the firm's detailed industry code as given in the file (naf, full code), assigned by the firm's code in
+   each year. Why: the paper names "detailed industry codes" (p. 5) and 245 industries (p. 8, Table 1 panel C), and nests them
+   in 2-digit industries; it does not say how many digits or how a firm that changes code is treated. Alternative:
+   industry_assignment = "first" (the firm's first observed code).
+2. 2-digit industry = first two characters of naf (NAF divisions 10 to 33 = 24 manufacturing divisions, matching "24 2-digit
+   industries" on p. 15). Rows with a division outside 10 to 33 are dropped and counted.
+3. five-year window: changes between the end years 1995, 2000, 2005, 2010, 2015 (four changes per industry; 245 x 4 = 980,
+   close to the printed 972). Why: "We conduct the analysis over 5-year periods" (p. 19) and the sample runs 1994 to 2015;
+   Table 1 gives industry levels for 1995 to 2013, which would allow only three non-overlapping changes, so it is a weak point.
+   Switch: period_ends.
+4. change = difference of logs of the industry totals (axis labels of Figure 8: "Delta5 Employment (log)", "Delta5 Machines
+   (log)"). A cell whose total is zero or blank at either end year is dropped and counted (not silent).
+5. industry machines = sum of k_machines over all firms with the code in that year (p. 19: available for all firms "and can
+   be aggregated accurately to the industry level"). Entry and exit of firms are thus inside the totals. A total built only
+   from blanks is blank, not zero.
+6. industry employment = sum of plant employment (headcount) of plants whose firm (by siren) carries the code that year.
+   Switch employment_measure: "employment" (default; Table 1 reports employment counts) or "hours".
+7. control "Delta5 Other types of capital" = change in log of the sum land + buildings + others (one row in Table 7, so one
+   variable). Switch other_capital: "sum" (default) or "separate" (three log changes).
+8. fixed effects: 2-digit industry x end year dummies (Table 7: "2-digit industry by year F.E.").
+9. estimator: OLS, no instrument (p. 20: "The industry-level OLS relationships described above").
+10. weights: none (the paper names none; the word weight has no hit). Switch weights: "none" or "base_employment".
+11. standard errors: heteroskedasticity-robust HC1 (the paper names no clustering; the word cluster has no hit). Switch se:
+    "hc1" or "cluster_industry". Figure 8's interval [.12,.44] around .28 implies an s.e. near 0.082 either way.
+12. firm sample: every firm in the balance sheet file with a manufacturing code (the paper's 16,227 firms and 19,448 plants
+   may be a narrower analysis sample; not stated for Section 5).
+
+Tests that must fail (planted errors, each run against the exact oracle test)
+- plants merged to firms on a wrong key (first 8 characters of siret instead of siren);
+- industry totals by mean instead of sum;
+- a blank-only industry total counted as zero (pandas sum without min_count);
+- the control left out (column 1 instead of column 2);
+- a four-year window instead of five;
+- levels instead of logs.
+
+Made-up files: 16,227 firms in 245 codes of 24 divisions, 19,448 plants, years 1994 to 2015, entry and exit of firms,
+a few firms that change code, rows outside manufacturing, blank balance sheet cells, 8 industry-end-year totals left blank.
+The value of the elasticity in the made-up files is chosen by us; it says nothing about the paper's number.
+
+Added after the first test run (Mon Dec 28 16:22:32 PST 2026), nothing above changed:
+- The planted merge error was written as "plants merged by siren only, ignoring the year (the firm's last code for every
+  year)" instead of "first 8 characters of siret": the latter matches no firm at all and only stops the run, a weaker test.
+- In the made-up files the change in other capital moves with the change in machines (0.6 times its yearly step plus noise),
+  so that leaving out the control changes the estimate visibly. The first made-up files had them independent.
+- Made-up truth is 0.30; with seed 1121 the industry-level regression on the truth gives 0.222 (s.e. 0.026). Seeds 1 to 4
+  give 0.306, 0.277, 0.310, 0.254: sampling noise of the made-up files, not a property of the code.

@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+.DS_Store
+improved/test/madeup/
+improved/inputs/*.csv

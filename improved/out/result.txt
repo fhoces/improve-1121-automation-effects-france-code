@@ -1,0 +1,7 @@
+Table 7, column 2 (our code, default switches)
+elasticity of industry employment to machines: 0.221918
+standard error (hc1): 0.025874
+industry-period cells: 972
+firm-years read: 281804; outside manufacturing divisions 10-33, dropped: 17600
+plant-years read: 334996; without a manufacturing firm-year in the balance sheets, dropped: 18700
+industry-period cells: 980; with a blank or zero total at either end, dropped: 8; kept: 972

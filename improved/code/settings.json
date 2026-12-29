@@ -1,0 +1,97 @@
+{
+  "_note": "Each open choice of the paper is a switch. Place = page of the OFCE working paper 01/2020 (printed page numbers). Defaults and reasons: log/frozen.txt.",
+  "industry_column": {
+    "value": "naf",
+    "options": [
+      "naf"
+    ],
+    "place": "p. 5 'detailed industry codes'; p. 8 and Table 1 panel C: 245 industries"
+  },
+  "industry_assignment": {
+    "value": "current",
+    "options": [
+      "current",
+      "first"
+    ],
+    "place": "not stated; firm's code in each year, or its first code. The French classification changed in 2008 (NAF rev. 1 to rev. 2), so in the real files most firms change code once unless one classification is used for all years"
+  },
+  "division_digits": {
+    "value": 2,
+    "options": [
+      2
+    ],
+    "place": "Table 7 '2-digit industry by year F.E.'; p. 15 '24 2-digit industries'"
+  },
+  "manufacturing_divisions": {
+    "value": [
+      10,
+      33
+    ],
+    "options": [
+      [
+        10,
+        33
+      ]
+    ],
+    "place": "p. 5 'manufacturing sector'; NAF rev. 2 divisions 10 to 33 are 24 divisions (p. 15 '24 2-digit industries'); assumes codes in NAF rev. 2 for every year (rev. 1 manufacturing divisions, before 2008, are 15 to 37)"
+  },
+  "period_ends": {
+    "value": [
+      1995,
+      2000,
+      2005,
+      2010,
+      2015
+    ],
+    "options": [
+      [
+        1995,
+        2000,
+        2005,
+        2010,
+        2015
+      ]
+    ],
+    "place": "p. 19 '5-year periods, as in Section 4'; sample 1994 to 2015 (p. 5); Table 1 says 1995-2013 (weak point)"
+  },
+  "employment_measure": {
+    "value": "employment",
+    "options": [
+      "employment",
+      "hours"
+    ],
+    "place": "not stated for Section 5; Table 1 reports employment counts"
+  },
+  "other_capital": {
+    "value": "sum",
+    "options": [
+      "sum",
+      "separate"
+    ],
+    "place": "Table 7 row 'Delta5 Other types of capital'; categories land, building, others on p. 6"
+  },
+  "weights": {
+    "value": "none",
+    "options": [
+      "none",
+      "base_employment"
+    ],
+    "place": "not stated (no hit for 'weight')"
+  },
+  "se": {
+    "value": "hc1",
+    "options": [
+      "hc1",
+      "cluster_industry"
+    ],
+    "place": "not stated (no hit for 'cluster')"
+  },
+  "control": {
+    "value": true,
+    "options": [
+      true,
+      false
+    ],
+    "place": "Table 7: column (2) true, column (1) false"
+  }
+}

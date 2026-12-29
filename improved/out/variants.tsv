@@ -1,0 +1,8 @@
+switch	option	coef	se	n
+(defaults)		0.221918	0.025874	972
+industry_assignment	"first"	0.078348	0.037780	975
+employment_measure	"hours"	0.226893	0.025993	972
+other_capital	"separate"	0.221344	0.025942	972
+weights	"base_employment"	0.205533	0.027985	972
+se	"cluster_industry"	0.221918	0.026217	972
+control	false	0.371972	0.019642	972

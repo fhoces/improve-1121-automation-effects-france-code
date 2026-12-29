@@ -1,0 +1,16 @@
+result	check	ours	other
+PASS	column 2: coefficient, ours vs oracle	0.2219178227	0.2219178227
+PASS	column 2: s.e. (HC1), ours vs oracle	0.0258735735	0.0258735735
+PASS	column 2: N cells, ours vs oracle	972	972
+PASS	made-up N is 245 x 4 - 8 = 972 (by construction)	972	972
+PASS	coefficient near the made-up truth 0.30 (within 4 s.e.)	0.2219	0.30
+PASS	dropped rows are counted: 17600 non-manufacturing firm-years	firm-years read: 281804; outside manufacturing divisions 10-33, dropped: 17600	17600
+PASS	dropped rows are counted: 18700 plant-years (17600 non-manufacturing + 1100 orphan)	plant-years read: 334996; without a manufacturing firm-year in the balance sheets, dropped: 18700	18700
+PASS	column 1 (no control): coefficient, ours vs oracle	0.3719722001	0.3719722001
+PASS	regression step, numpy on our cells vs statsmodels	0.2219178227	0.2219178227
+PASS	planted error caught: plants merged by siren only, firm's last code for every year	0.215363 (N 972)	0.221918 (N 972)
+PASS	planted error caught: industry totals by mean instead of sum	0.202783 (N 972)	0.221918 (N 972)
+PASS	planted error caught: blank-only machine totals counted (sum without min_count)	0.002397 (N 980)	0.221918 (N 972)
+PASS	planted error caught: four-year window	0.132050 (N 1217)	0.221918 (N 972)
+PASS	planted error caught: levels instead of logs	0.050482 (N 972)	0.221918 (N 972)
+PASS	planted error caught: control left out (column 1 compared with the column 2 oracle)	0.371972 (N 972)	0.221918 (N 972)
