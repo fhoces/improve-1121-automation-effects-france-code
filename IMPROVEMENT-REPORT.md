@@ -5,8 +5,8 @@
 | Study | What are the labor and product market effects of automation? New evidence from France |
 | Authors | Philippe Aghion, Céline Antonin, Simon Bunel and Xavier Jaravel, 2020 |
 | Version used | OFCE working paper 01/2020, January 2020, https://www.ofce.sciences-po.fr/pdf/dtravail/OFCEWP2020-01.pdf |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code of the census project written from the paper's description, from firm and plant records to the main number, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code of the census project written from the paper's description, from firm and plant records to the main number, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.97 dollars at API list prices: 2.19 for the searches, the code and its checks and 1.78 for the second check and this repository |
